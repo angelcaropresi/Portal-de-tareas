@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podcast</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #ffffff;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      padding: 32px 20px;
+    }
+
+    .portal {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #000000;
+    }
+
+    .columnas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .columna {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .columna-reproductor {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 220px;
+    }
+
+    .etiqueta {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    .contenedor-imagen {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .contenedor-imagen img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .reproductor-abajo {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    audio {
+      width: 100%;
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .columnas {
+        grid-template-columns: 1fr;
+      }
+
+      .columna-reproductor {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <header>
+      <h1>Podcast</h1>
+    </header>
+
+    <section class="columnas" aria-label="Contenido del podcast">
+      <!-- Columna 1: Imagen -->
+      <div class="columna">
+        <p class="etiqueta">Portada</p>
+        <div class="contenedor-imagen">
+          <!-- Sube tu imagen con este nombre exacto: portada.jpg -->
+          <img src="portada.jpg" alt="Portada del podcast" />
+        </div>
+      </div>
+
+      <!-- Columna 2: Reproductor abajo -->
+      <div class="columna columna-reproductor">
+        <p class="etiqueta">Reproductor</p>
+        <div class="reproductor-abajo">
+          <!-- Sube tu audio con este nombre exacto: episodio.mp3 -->
+          <audio controls src="episodio.mp3">
+            Tu navegador no soporta el reproductor de audio.
+          </audio>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
